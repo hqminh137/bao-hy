@@ -881,7 +881,7 @@ h2 {
   max-width: 440px;
   min-height: 900px;
   margin: 0 auto;
-  padding: 40px 24px 55px;
+  padding: 0px 24px 55px;
   overflow: hidden;
 
   background:
@@ -944,7 +944,7 @@ h2 {
 }
 
 .announcement {
-  font: 400 15px/1.65 var(--serif);
+  font: 400 18px/1.65 var(--serif);
   margin: 35px 0 42px;
   color: #796b58;
 }
