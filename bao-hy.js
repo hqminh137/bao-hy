@@ -33,52 +33,16 @@ openButton.addEventListener("click", (event) => {
   openInvitation();
 });
 
-// Ngày cưới: 27/12/2026, 18:00 giờ Việt Nam.
-// const weddingDate = new Date("2026-12-27T18:00:00+07:00").getTime();
-// const countdownEls = {
-//   days: document.getElementById("days"),
-//   hours: document.getElementById("hours"),
-//   minutes: document.getElementById("minutes"),
-//   seconds: document.getElementById("seconds"),
-// };
-// const pad = (value) => String(value).padStart(2, "0");
-// function updateCountdown() {
-//   let diff = Math.max(0, weddingDate - Date.now());
-//   const days = Math.floor(diff / 86400000);
-//   diff %= 86400000;
-//   const hours = Math.floor(diff / 3600000);
-//   diff %= 3600000;
-//   const minutes = Math.floor(diff / 60000);
-//   diff %= 60000;
-//   const seconds = Math.floor(diff / 1000);
-//   countdownEls.days.textContent = pad(days);
-//   countdownEls.hours.textContent = pad(hours);
-//   countdownEls.minutes.textContent = pad(minutes);
-//   countdownEls.seconds.textContent = pad(seconds);
-// }
-// updateCountdown();
-// setInterval(updateCountdown, 1000);
-
 // =====================================
 // SỔ LƯU BÚT - GUESTBOOK
 // =====================================
 
-const guestbookForm = document.getElementById("guestbookForm");
 const guestNameInput = document.getElementById("guestName");
 const guestMessageInput = document.getElementById("guestMessage");
 const guestbookStatus = document.getElementById("guestbookStatus");
 const guestbookEntries = document.getElementById("guestbookEntries");
-// const wishSuggestion = document.getElementById("wishSuggestion");
 
 const GUESTBOOK_KEY = "minh-uyen-guestbook";
-
-// Một số lời chúc gợi ý
-// const wishSuggestions = [
-//   "Chúc hai bạn trăm năm hạnh phúc, luôn yêu thương và đồng hành cùng nhau!",
-//   "Chúc Minh và Uyên có một cuộc sống hôn nhân thật viên mãn, ngập tràn tiếng cười!",
-//   "Chúc hai bạn mãi giữ được tình yêu như những ngày đầu và cùng nhau xây dựng tổ ấm hạnh phúc!",
-//   "Chúc mừng ngày trọng đại! Mong mọi điều tốt đẹp nhất sẽ đến với hai bạn!",
-// ];
 
 let suggestionIndex = 0;
 
@@ -90,77 +54,6 @@ function getGuestbookEntries() {
     return [];
   }
 }
-
-// Hiển thị danh sách lời chúc
-// function renderGuestbook() {
-//   const entries = getGuestbookEntries();
-
-//   guestbookEntries.replaceChildren();
-
-//   entries
-//     .slice()
-//     .reverse()
-//     .forEach((entry) => {
-//       const item = document.createElement("div");
-//       item.className = "guestbook-entry";
-
-//       const name = document.createElement("strong");
-//       name.textContent = entry.name;
-
-//       const message = document.createElement("p");
-//       message.textContent = entry.message;
-
-//       item.append(name, message);
-//       guestbookEntries.appendChild(item);
-//     });
-// }
-
-// Gợi ý lời chúc khi bấm nút cây đũa phép
-// wishSuggestion.addEventListener("click", () => {
-//   guestMessageInput.value = wishSuggestions[suggestionIndex];
-
-//   suggestionIndex = (suggestionIndex + 1) % wishSuggestions.length;
-
-//   guestMessageInput.focus();
-// });
-
-// Gửi lời chúc
-// guestbookForm.addEventListener("submit", (event) => {
-//   event.preventDefault();
-
-//   const name = guestNameInput.value.trim();
-//   const message = guestMessageInput.value.trim();
-
-//   if (!name || !message) {
-//     guestbookStatus.textContent = "Vui lòng nhập tên và lời chúc.";
-//     return;
-//   }
-
-//   const entry = {
-//     name,
-//     message,
-//     createdAt: new Date().toISOString(),
-//   };
-
-//   try {
-//     const entries = getGuestbookEntries();
-
-//     entries.push(entry);
-
-//     localStorage.setItem(GUESTBOOK_KEY, JSON.stringify(entries));
-
-//     guestbookStatus.textContent =
-//       "Cảm ơn bạn đã gửi lời chúc đến Minh và Uyên!";
-
-//     guestbookForm.reset();
-//     renderGuestbook();
-//   } catch {
-//     guestbookStatus.textContent = "Không thể lưu lời chúc. Vui lòng thử lại.";
-//   }
-// });
-
-// Hiển thị lời chúc đã lưu khi mở trang
-// renderGuestbook();
 
 // =====================================
 // CÁ NHÂN HÓA TÊN NGƯỜI NHẬN
@@ -179,13 +72,32 @@ function formatRecipientName(value) {
 const params = new URLSearchParams(window.location.search);
 const recipient = params.get("to") || "";
 
+const greetingTitle = document.getElementById("greetingTitle");
 const guestGreeting = document.getElementById("guestGreeting");
 
-if (guestGreeting) {
-  const recipientName = recipient
-    ? formatRecipientName(recipient)
-    : "Quý khách";
+const normalizedRecipient = recipient
+  .trim()
+  .replace(/\s+/g, " ")
+  .toLocaleLowerCase("vi-VN");
 
+let greeting = "Thân gửi";
+let recipientName = "Quý khách";
+
+if (normalizedRecipient === "cháu quỳnh") {
+  greeting = "Thân gửi";
+  recipientName = "Cháu Quỳnh";
+} else if (normalizedRecipient === "anh chị") {
+  greeting = "Kính gửi";
+  recipientName = "Anh Chị";
+} else if (recipient) {
+  recipientName = formatRecipientName(recipient);
+}
+
+if (greetingTitle) {
+  greetingTitle.textContent = greeting;
+}
+
+if (guestGreeting) {
   guestGreeting.textContent = "";
 
   const strong = document.createElement("strong");
